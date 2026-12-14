@@ -42,3 +42,36 @@ Several scripts contain machine-specific paths or fixed sample names. Review tho
 ## Running the scripts
 
 After configuring a script’s paths and supplying its inputs, run it with R, for example:
+
+```sh
+Rscript DESeq2_pp.R
+Rscript GO_terms_KEGG.R
+Rscript Genehancers.R
+Rscript Karyos_matcher_circos_plotter.R
+```
+
+`DESeq2_pp.R` and `GO_terms_KEGG.R` each build a dataset from the fixed four-sample design. The enhancer and karyotype scripts use separate inputs.
+
+For the Snakemake example, create the expected input tree, then run:
+
+```sh
+snakemake --cores 4
+```
+
+## Outputs
+
+The R scripts write results to the working directory. Examples include `genes_enhancers.txt`, `plot_both.pdf`, differential-expression tables, and GO or KEGG result files.
+
+The Snakemake example creates mapped and sorted BAM files, an index, a VCF, and an HTML report. Keep any results you need before cleaning generated files.
+
+## Reproducibility and scope
+
+The repository does not include input data, pinned software versions, or an automated test dataset. Some analyses use external annotation services or databases whose content can change. Record the input data release, package and tool versions, and any path or parameter changes used for each analysis.
+
+The `Snakefile` is a generic variant-calling example and does not implement the workflows in the R scripts. Review each script’s assumptions and inputs before applying it to new data.
+
+## Citation and license
+
+No associated publication or citation is identified in the repository files. Add the relevant citation if these scripts support a publication or dataset.
+
+The repository does not include a `LICENSE` file, so reuse and redistribution terms are unspecified. Add a license that reflects the authors’ intent before inviting reuse.
